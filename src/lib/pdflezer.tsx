@@ -144,6 +144,18 @@ export default function PdfLezer({ url, onSelectie }: { url: string; onSelectie:
     }
   }, [pdf, breedte, zoom])
 
+  // Is er niets meer geselecteerd in de PDF (ergens anders geklikt, of een nieuwe selectie begonnen),
+  // dan verdwijnt de selectie ook uit de balk en bij de velden.
+  useEffect(() => {
+    function bijWijziging() {
+      const sel = window.getSelection()
+      const inPdf = !!sel && !sel.isCollapsed && !!sel.anchorNode && !!houder.current?.contains(sel.anchorNode)
+      if (!inPdf) onSelectie('')
+    }
+    document.addEventListener('selectionchange', bijWijziging)
+    return () => document.removeEventListener('selectionchange', bijWijziging)
+  }, [onSelectie])
+
   // Selectie in de PDF doorgeven zodra de muis (of vinger) wordt losgelaten.
   function naSelecteren() {
     window.setTimeout(() => {
