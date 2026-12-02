@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase'
+import { t } from '../lib/taal'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -24,7 +25,7 @@ export default function Login() {
       options: { emailRedirectTo: window.location.origin, shouldCreateUser: false },
     })
     if (error) setFout(error.message)
-    else setMelding('Check je mail voor de inloglink.')
+    else setMelding(t('Check je mail voor de inloglink.'))
   }
 
   async function inloggen(e: FormEvent) {
@@ -35,29 +36,18 @@ export default function Login() {
     if (error) setFout(error.message)
   }
 
-  async function registreren() {
-    setFout(null)
-    setMelding(null)
-    if (!email || !wachtwoord) {
-      setFout('Vul e-mailadres en wachtwoord in.')
-      return
-    }
-    const { error } = await supabase.auth.signUp({ email, password: wachtwoord })
-    if (error) setFout(error.message)
-    else setMelding('Account aangemaakt. Check je mail als bevestiging nodig is, of log hierboven in.')
-  }
-
   return (
     <div className="login">
-      <h1>Facturen</h1>
-      <p className="stil">Inloggen om facturen te beoordelen.</p>
+      <img className="logo-login" src="/zasco-logo.png" alt="Zasco – growing together" />
+      <h1>{t('Facturen')}</h1>
+      <p className="stil">{t('Inloggen om facturen te beoordelen.')}</p>
       <form onSubmit={inloggen}>
         <label>
-          E-mailadres
+          {t('E-mailadres')}
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
         <label>
-          Wachtwoord
+          {t('Wachtwoord')}
           <input
             type="password"
             required
@@ -66,24 +56,21 @@ export default function Login() {
           />
         </label>
         <button className="primair breed" type="submit">
-          Inloggen
-        </button>
-        <button className="breed" type="button" onClick={registreren}>
-          Account aanmaken
+          {t('Inloggen')}
         </button>
       </form>
-      <div className="of">of</div>
+      <div className="of">{t('of')}</div>
       <button className="breed" onClick={metMicrosoft}>
-        Inloggen met Microsoft
+        {t('Inloggen met Microsoft')}
       </button>
-      <div className="of">of</div>
+      <div className="of">{t('of')}</div>
       <form onSubmit={metLink}>
         <label>
-          E-mailadres (voor inloglink)
+          {t('E-mailadres (voor inloglink)')}
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
         <button className="breed" type="submit">
-          Stuur inloglink
+          {t('Stuur inloglink')}
         </button>
       </form>
       {melding && <p className="ok">{melding}</p>}
